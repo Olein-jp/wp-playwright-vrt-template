@@ -1,0 +1,53 @@
+{
+  "baseUrl": "https://example.test",
+  "viewports": [
+    { "id": "desktop", "width": 1440, "height": 900 },
+    { "id": "tablet", "width": 1024, "height": 1366 },
+    { "id": "mobile", "width": 390, "height": 844 }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": true,
+  "waitUntil": "networkidle",
+  "waitTimeoutMs": 15000,
+  "delayMs": 300,
+  "diffRatioThreshold": 0.001,
+  "pixelmatchThreshold": 0.1,
+  "hideSelectors": [
+    ".dynamic-time",
+    ".ad-banner"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "/",
+      "waitForSelector": "body",
+      "waitForSelectors": [
+        "main",
+        {
+          "selector": ".site-footer",
+          "state": "visible",
+          "timeoutMs": 20000
+        }
+      ]
+    },
+    {
+      "id": "blog",
+      "path": "/blog/",
+      "waitForSelector": "main"
+    },
+    {
+      "id": "about",
+      "path": "/about/",
+      "waitForSelector": "main"
+    },
+    {
+      "id": "contact",
+      "path": "/contact/",
+      "waitForSelector": "main",
+      "screenshotSelector": "main"
+    }
+  ]
+}
